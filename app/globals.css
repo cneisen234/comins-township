@@ -1,0 +1,693 @@
+@import "tailwindcss";
+@import "./behavior.css";
+@import "./frame.css";
+@import "./gallery.css";
+
+/* Comins Township. Everything comes from one thing of theirs: the wild turkey in their logo, measured from the full-size
+   picture on their Facebook page. Fairview is the Wild Turkey Capital of Michigan.
+
+   Tan leads and fills the big fields. Maroon, the turkey's outline, writes and presses. Beak is the second field. Rose,
+   the wattle, is for small things. Cream is the ground behind their logo, and the tips of the feathers. */
+:root {
+  --tan: #c9b696; /* the ring behind the turkey */
+  --maroon: #632532; /* its outline */
+  --rose: #976669; /* its wattle */
+  --beak: #e7decf; /* its neck and beak */
+  --cream: #f2e6be; /* the ground of the picture */
+  --paper: #fffdf9;
+  --ink: #32191e; /* the maroon, near black, for reading */
+  --ink-soft: #6a4a4d;
+
+  /* The names Pilot Light reads. */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --surface: var(--paper);
+  --border: var(--rose);
+  --muted-foreground: var(--ink-soft);
+  --brand: var(--maroon);
+  --brand-foreground: #ffffff;
+  --brand-soft: var(--beak);
+  --brand-soft-foreground: var(--maroon);
+  --outline: var(--maroon);
+  --outline-width: 3px;
+  --radius: 22px;
+  --radius-field: 10px;
+  --radius-button: 10px;
+  --shadow: none;
+  --shadow-button: none;
+  --font-body: var(--font-nunito), sans-serif;
+  --font-heading: var(--font-vollkorn), serif;
+
+  --font-display: var(--font-berkshire), serif;
+  --font-hand: var(--font-rancho), cursive;
+  /* What people press. */
+  --press: 700 1.0625rem/1.2 var(--font-heading);
+
+  /* Around a big picture: twice the outline. */
+  --frame: calc(2 * var(--outline-width));
+
+  /* From the edge of the window to what's on the page. The line runs in the middle of it. */
+  --gutter: clamp(1.625rem, 5vw, 4rem);
+  --page: 82rem;
+}
+
+@theme inline {
+  --color-tan: var(--tan);
+  --color-maroon: var(--maroon);
+  --color-beak: var(--beak);
+  --color-paper: var(--paper);
+  --color-soft: var(--ink-soft);
+}
+
+@theme {
+  --breakpoint-links: 66rem;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    position: relative;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 1.125rem/1.6 var(--font-body);
+  }
+
+  h1,
+  h2 {
+    color: var(--maroon);
+    font-family: var(--font-display);
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.9rem, 6.3vw, 5.5rem);
+    line-height: 1.02;
+  }
+
+  h2 {
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    line-height: 1.08;
+  }
+
+  h3,
+  dt.name {
+    font: 700 1.35rem/1.3 var(--font-heading);
+    font-variant-numeric: lining-nums;
+  }
+
+  h3 + :is(ul, ol, dl) {
+    margin-top: 0.75rem;
+  }
+
+  :focus-visible {
+    border-radius: 4px;
+    outline: var(--outline-width) solid var(--maroon);
+    outline-offset: 3px;
+  }
+
+  [data-skip]:focus {
+    margin: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-button);
+    background: var(--brand);
+    color: var(--brand-foreground);
+    font: var(--press);
+  }
+
+  /* Over everything that scrolls under it, the line and what's on it too. */
+  [data-header] {
+    z-index: 3;
+  }
+
+  /* The header: their links in the logo's serif. */
+  [data-bar] {
+    min-height: 6.5rem;
+    padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
+  }
+
+  :is([data-menu], [data-phone-links]) :is(a, button) {
+    color: var(--maroon);
+    font: 700 1.125rem/1.2 var(--font-heading);
+  }
+
+  :is([data-menu], [data-phone-menu]) [aria-current="page"] {
+    text-decoration-color: var(--rose);
+    text-decoration-thickness: var(--outline-width);
+  }
+
+  [data-menu] a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: var(--outline-width);
+    text-underline-offset: 0.3em;
+  }
+
+  [data-menu-button] {
+    color: var(--maroon);
+  }
+
+  [data-phone-links] :is(a, button) {
+    font: 400 2rem/1.2 var(--font-display);
+  }
+
+  [data-phone-links] {
+    margin-inline: var(--gutter);
+  }
+
+  [data-phone-main] {
+    padding-inline: var(--gutter);
+  }
+
+  input,
+  textarea,
+  select {
+    min-height: 3.125rem;
+    width: 100%;
+    padding: 0.4rem 1rem;
+    border: var(--outline-width) solid var(--maroon);
+    border-radius: var(--radius-field);
+    appearance: none;
+    background: var(--surface);
+  }
+
+  textarea {
+    min-height: 8rem;
+    padding-block: 0.75rem;
+  }
+
+  select {
+    padding-right: 3rem;
+    color: var(--maroon);
+    font: var(--press);
+    font-variant-numeric: lining-nums;
+  }
+
+  label {
+    display: inline-block;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+  }
+
+  :is(input, textarea, select)[aria-invalid="true"] {
+    background: var(--cream);
+  }
+
+  /* What's wrong has a sign too, so it's never only a color. */
+  [data-problem]:not(:empty) {
+    display: flex;
+    align-items: baseline;
+    color: var(--maroon);
+    font-weight: 700;
+    gap: 0.5rem;
+  }
+
+  [data-problem]:not(:empty)::before {
+    width: 1.35rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: var(--brand-foreground);
+    content: "!";
+    font-size: 0.95rem;
+    line-height: 1.35rem;
+    text-align: center;
+  }
+
+  [role="switch"] {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 700;
+    gap: 0.75rem;
+    text-align: left;
+  }
+
+  [role="switch"]::before {
+    width: 3.25rem;
+    height: 1.75rem;
+    flex: none;
+    border: var(--outline-width) solid var(--maroon);
+    border-radius: 1rem;
+    background: radial-gradient(circle at 0.7rem, var(--maroon) 0.45rem, var(--surface) 0.5rem);
+    content: "";
+  }
+
+  [role="switch"] > :last-child {
+    flex: none;
+  }
+
+  [role="switch"][aria-checked="true"]::before {
+    background: radial-gradient(circle at calc(100% - 0.7rem), var(--surface) 0.45rem, var(--maroon) 0.5rem);
+  }
+
+  /* The gallery: its frame is the turkey's outline, and the turkey stands on it. */
+  [data-gallery] {
+    --gallery-shape: 1.6;
+  }
+
+  [data-photo-frame] {
+    margin-top: 8.5rem;
+  }
+
+  [data-mark] {
+    z-index: 0;
+    width: 7.5rem;
+    transform: translate(-50%, calc(-100% + 0.1875rem));
+  }
+
+  [data-photo-window] {
+    position: relative;
+    border: var(--frame) solid var(--maroon);
+    border-radius: var(--radius);
+    background: var(--maroon);
+  }
+
+  [data-photo-frame]:has([data-zoom]:focus-visible) {
+    border-radius: var(--radius);
+    outline: var(--outline-width) solid var(--maroon);
+  }
+
+  [data-arrow] {
+    border: var(--outline-width) solid var(--maroon);
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--maroon);
+  }
+
+  [data-arrow]:hover {
+    background: var(--maroon);
+    color: var(--brand-foreground);
+  }
+
+  [data-arrow="back"] {
+    left: 1.1rem;
+  }
+
+  [data-arrow="on"] {
+    right: 1.1rem;
+  }
+
+  [data-dots] {
+    margin-top: 0.5rem;
+    color: var(--maroon);
+  }
+
+  [data-dots] button::before {
+    border-radius: 1rem;
+  }
+
+  [data-gallery] > [aria-live] {
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  [data-names] {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  [data-names] button[aria-pressed="true"] {
+    text-decoration: none;
+  }
+
+  [data-dropdown] {
+    position: relative;
+    display: block;
+  }
+
+  [data-dropdown]::after {
+    position: absolute;
+    top: 50%;
+    right: 1.25rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: var(--outline-width) solid var(--maroon);
+    border-bottom: var(--outline-width) solid var(--maroon);
+    content: "";
+    pointer-events: none;
+    translate: 0 -70%;
+    rotate: 45deg;
+  }
+
+  [data-footer] {
+    position: relative;
+    padding: 0;
+    background: var(--tan);
+  }
+
+  [data-footer] h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.75rem;
+  }
+
+  [data-footer] a:hover {
+    text-decoration: underline;
+  }
+
+  [data-window] {
+    width: min(34rem, 100% - 2 * var(--gutter));
+    margin: auto;
+    border: var(--outline-width) solid var(--outline);
+    border-radius: var(--radius);
+    background: var(--background);
+    color: var(--foreground);
+
+    > div {
+      display: grid;
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      gap: 1.25rem;
+      justify-items: start;
+    }
+
+    h2 {
+      font-size: 2.1rem;
+    }
+
+    &::backdrop {
+      background: color-mix(in srgb, var(--ink) 65%, transparent);
+    }
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  [data-open-status] {
+    font: 700 1.125rem/1.4 var(--font-heading);
+    font-variant-numeric: lining-nums;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--page);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .hand {
+    color: var(--maroon);
+    font: 400 2.1rem/1.1 var(--font-hand);
+  }
+
+  /* In a sentence, or on a line of its own, with room for a finger. The strong one is as big as a heading. */
+  .link,
+  .link-alone,
+  .link-strong {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  .link-alone {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+
+  .link-strong {
+    text-decoration-thickness: 2px;
+
+    &:hover {
+      text-decoration-thickness: 4px;
+    }
+  }
+
+  /* Filled for the one main thing, or only outlined. Each turns into the other under the pointer. */
+  .btn,
+  .btn-line {
+    display: inline-flex;
+    min-height: 3.125rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 1.5rem;
+    border: var(--outline-width) solid var(--brand);
+    border-radius: var(--radius-button);
+    font: var(--press);
+    font-variant-numeric: lining-nums;
+    text-align: center;
+    transition:
+      background-color 150ms,
+      color 150ms;
+
+    &[aria-disabled="true"] {
+      opacity: 0.7;
+    }
+  }
+
+  .btn,
+  .btn-line:hover:not([aria-disabled="true"]) {
+    background: var(--brand);
+    color: var(--brand-foreground);
+  }
+
+  .btn-line,
+  .btn:hover:not([aria-disabled="true"]) {
+    background: transparent;
+    color: var(--brand);
+  }
+
+  .tab {
+    min-height: 2.75rem;
+    padding: 0.3rem 1.1rem;
+    border-radius: var(--radius-button);
+    color: var(--maroon);
+    font: var(--press);
+
+    &:hover {
+      background: var(--beak);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--maroon);
+      color: var(--brand-foreground);
+    }
+  }
+
+  /* Outlined like the turkey. */
+  .card {
+    border: var(--outline-width) solid var(--outline);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .card-link {
+    transition: background-color 150ms;
+  }
+
+  .card-link:hover {
+    background: var(--cream);
+  }
+
+  .photo {
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  /* Square, and centered on the girl with the pumpkin. */
+  .photo-festival {
+    > [data-picture] {
+      aspect-ratio: 1.02;
+    }
+
+    img {
+      object-position: 78% 50%;
+    }
+  }
+
+  /* Cropped to the front of the hall and its flag. */
+  .photo-hall {
+    > [data-picture] {
+      aspect-ratio: 1.3;
+    }
+
+    img {
+      object-position: 22% 50%;
+    }
+  }
+
+  /* A map, framed like the gallery. */
+  .map {
+    width: 100%;
+    height: clamp(20rem, 45vw, 30rem);
+    border: var(--frame) solid var(--maroon);
+    border-radius: var(--radius);
+    background: var(--beak);
+  }
+
+  /* A smaller photo laid over a big one. */
+  .photo-over {
+    border: 0.5rem solid var(--paper);
+    rotate: -3deg;
+  }
+
+  .rows > * {
+    border-top: 1px solid var(--border);
+  }
+
+  /* Their services, as the plain patches of a quilt. The others are Turkey Tracks. */
+  .quilt {
+    display: grid;
+    overflow: hidden;
+    border: var(--outline-width) solid var(--maroon);
+    border-radius: var(--radius);
+    background: var(--maroon);
+    gap: var(--outline-width);
+    grid-template-columns: repeat(2, 1fr);
+
+    > li {
+      aspect-ratio: 1.3;
+    }
+
+    a {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      background: var(--background);
+      color: var(--maroon);
+      font: 400 clamp(1.2rem, 5.4vw, 1.6rem) / 1.12 var(--font-display);
+      text-align: center;
+      transition: background-color 150ms;
+    }
+
+    a:hover {
+      background: var(--cream);
+    }
+
+    a:focus-visible {
+      outline-offset: -8px;
+    }
+
+    @variant sm {
+      grid-template-columns: repeat(4, 1fr);
+
+      > li {
+        aspect-ratio: 1;
+      }
+    }
+
+    @variant lg {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  /* Christmas in Fairview: the one dark field, for the lights. */
+  .night {
+    background: var(--maroon);
+    color: var(--paper);
+
+    :is(h2, h3, .hand) {
+      color: var(--cream);
+    }
+
+    :focus-visible {
+      outline-color: var(--cream);
+    }
+
+    .rows > * {
+      border-color: var(--tan);
+    }
+
+    /* The form, on paper again. */
+    .card {
+      color: var(--ink);
+
+      :is(h2, h3) {
+        color: var(--maroon);
+      }
+
+      :focus-visible {
+        outline-color: var(--maroon);
+      }
+    }
+  }
+
+  /* A date or a month, as big as a heading. */
+  .when {
+    color: var(--maroon);
+    font: 400 1.9rem/1.1 var(--font-display);
+    white-space: nowrap;
+  }
+
+  /* The meetings, along the line. Each has a feather's eye on it. The next one has a bigger one, and a card. */
+  .timeline {
+    --line: 1.5rem;
+
+    position: relative;
+    padding-left: 4.25rem;
+
+    > [data-line-along] {
+      position: absolute;
+      inset-block: 0;
+      left: var(--line);
+    }
+
+    li {
+      --eye: 1.75rem;
+      --down: 1.05rem;
+
+      position: relative;
+    }
+
+    li:first-child {
+      --eye: 3rem;
+      --down: 2.6rem;
+      --edge: var(--outline-width);
+
+      padding: 1.4rem clamp(1.1rem, 4vw, 1.5rem);
+    }
+
+    li::before {
+      position: absolute;
+      z-index: 2;
+      top: var(--down);
+      left: calc(var(--line) - 4.25rem - var(--edge, 0px));
+      width: var(--eye);
+      height: var(--eye);
+      border: 4px solid var(--maroon);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--beak) 38%, var(--maroon) 40% 62%, var(--cream) 64%);
+      content: "";
+      translate: -50% -50%;
+    }
+
+    .when {
+      font-size: clamp(1.6rem, 5vw, 1.9rem);
+      text-wrap: balance;
+      white-space: normal;
+    }
+
+    li:first-child .when {
+      font-size: clamp(1.7rem, 6vw, 2.35rem);
+    }
+  }
+
+  .status {
+    color: var(--maroon);
+    font: 700 1.7rem/1.25 var(--font-heading);
+    font-variant-numeric: lining-nums;
+    text-wrap: balance;
+  }
+
+  /* The fan. The tail folds when the office is closed, and starts folded, so it opens once when the page does. */
+  .feather {
+    rotate: var(--folded);
+    transition: rotate 750ms cubic-bezier(0.3, 0.9, 0.35, 1) var(--wait);
+  }
+
+  [data-open="true"] .feather {
+    rotate: var(--fanned);
+  }
+
+  @starting-style {
+    [data-open="true"] .feather {
+      rotate: var(--folded);
+    }
+  }
+}
