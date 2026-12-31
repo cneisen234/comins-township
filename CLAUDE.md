@@ -52,6 +52,9 @@ Keep what a part does: its names for screen readers, the keyboard, its states, i
   - Vercel: the reCAPTCHA keys and the SendGrid settings named in `.env.example`.
   - Pay online links to the township's payment page (`components/pay-online.tsx`).
   - The contest form only opens while they take entries.
+  - Accessibility was promised to them. The pages passed the full check on 2026-12-30; still to do are a real screen
+    reader and the PDFs. Of the 114 linked, 8 are scans with no text a screen reader can read (ordinances 1, 2 and 3 and
+    policy 121 among them), 26 have text but no tags, and 80 have tags nobody has checked.
   - Their PDFs move here from cominstwp.com and are made accessible. If the site takes over that address, its old pages
     (`hall.html`, `taxes.html` and the rest) lead to the new ones.
   - The township confirms the two photos with recognizable people.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type SyntheticEvent } from "react";
+import { flushSync } from "react-dom";
 import type { Photo } from "@/lib/photo";
 import { Button } from "./button";
 import { FrameTurkey } from "./fan";
@@ -24,10 +25,17 @@ type Shown = {
 export function Gallery({ photos, label }: Shown) {
   const [at, setAt] = useState(0);
   const finger = useRef<number | null>(null);
+  const row = useRef<HTMLDivElement>(null);
   const now = photos[at];
   if (!now) return null;
 
   const go = (by: 1 | -1) => setAt((at + by + photos.length) % photos.length);
+  /** A photo that's gone can't hold the keyboard, so the one that came takes it. */
+  const goByKey = (by: 1 | -1) => {
+    const onPhoto = row.current?.contains(document.activeElement);
+    flushSync(() => go(by));
+    if (onPhoto) row.current?.querySelector<HTMLElement>(":scope > :not([inert]) [data-zoom]")?.focus({ preventScroll: true });
+  };
 
   return (
     <div
@@ -37,8 +45,8 @@ export function Gallery({ photos, label }: Shown) {
       aria-label={label}
       onKeyDown={(e) => {
         if (isFull(e)) return;
-        if (e.key === "ArrowLeft") go(-1);
-        if (e.key === "ArrowRight") go(1);
+        if (e.key === "ArrowLeft") goByKey(-1);
+        if (e.key === "ArrowRight") goByKey(1);
       }}
     >
       <div data-photo-frame>
@@ -55,7 +63,7 @@ export function Gallery({ photos, label }: Shown) {
             if (Math.abs(moved) > SWIPE) go(moved < 0 ? 1 : -1);
           }}
         >
-          <div data-photo-row style={{ transform: `translateX(-${at * 100}%)` }}>
+          <div ref={row} data-photo-row style={{ transform: `translateX(-${at * 100}%)` }}>
             {photos.map((photo, i) => (
               <div key={photo.src} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${photos.length}`} inert={i !== at}>
                 <Zoom photo={photo}>

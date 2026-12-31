@@ -4,7 +4,7 @@ import { SmallTitle } from "./title";
 
 export const DirectionsButton = ({ to }: { to: Place }) => (
   <ButtonLink line href={directionsTo(to)}>
-    Get directions
+    Get directions<span className="sr-only"> to {to.name}</span>
   </ButtonLink>
 );
 
